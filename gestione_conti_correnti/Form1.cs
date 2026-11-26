@@ -18,6 +18,9 @@ namespace gestione_conti_correnti
         string[] numero = new string[7] { "11264", "99780", "00342", "03419","34562", "09887", "02341" };
         int[] saldo = new int[7] { 11534, -2345, 3451, 127, 45673, -13, 3452 };
 
+        string nome_conto, numero_conto;
+        int saldo_conto, conto = -1;
+
         public Form1()
         {
             InitializeComponent();
@@ -56,52 +59,144 @@ namespace gestione_conti_correnti
             }
         }
 
-        private void txt_conto_rosso_TextChanged(object sender, EventArgs e)
+        private void btn_numero_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txt_conto_rosso.Text))
+            conto = -1;
+            numero_conto = txt_numero.Text;
+            for (int i = 0; i < 7; i++)
             {
-                btn_conto_rosso.Enabled = false;
+                if (numero_conto == numero[i])
+                {
+                    conto = i;
+                }
+            }
+            if (conto != -1)
+            {
+                lbl_numero.Text = nome[conto] + ", " + saldo[conto];
             }
             else
             {
-                btn_conto_rosso.Enabled = true;
+                lbl_numero.Text = "Il numero di conto non esiste";
             }
+
+            grb_numero.Visible = true;
+            grb_nome.Visible = false;
+            grb_conto_rosso.Visible = false;
+            grb_saldo_massimo.Visible = false;
+            grb_media.Visible = false;
+            grb_saldo_crescente.Visible = false;
         }
 
-        private void txt_saldo_massimo_TextChanged(object sender, EventArgs e)
+        private void btn_nome_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txt_saldo_massimo.Text))
+            conto = -1;
+            nome_conto = txt_nome.Text;
+            for (int i = 0; i < 7; i++)
             {
-                btn_saldo_massimo.Enabled = false;
+                if (nome_conto == nome[i])
+                {
+                    conto = i;
+                }
+            }
+            if (conto != -1)
+            {
+                lbl_nome.Text = numero[conto] + ", " + saldo[conto];
             }
             else
             {
-                btn_saldo_massimo.Enabled = true;
+                lbl_nome.Text = "Nessun conto corrisponde a questo nome";
             }
+            grb_numero.Visible = false;
+            grb_nome.Visible = true;
+            grb_conto_rosso.Visible = false;
+            grb_saldo_massimo.Visible = false;
+            grb_media.Visible = false;
+            grb_saldo_crescente.Visible = false;
         }
 
-        private void txt_media_TextChanged(object sender, EventArgs e)
+        private void btn_conto_rosso_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txt_media.Text))
+            string conti_rossi = "";
+            for (int i = 0; i < 7; i++)
             {
-                btn_media.Enabled = false;
+                if (saldo[i] < 0)
+                {
+                    conti_rossi += nome[i] + ", " + numero[i] + ", " + saldo[i] + "\n";
+                }
+            }
+
+            if(conti_rossi.Length > 0)
+            {
+                lbl_conto_rosso.Text = conti_rossi;
             }
             else
             {
-                btn_media.Enabled = true;
+                lbl_conto_rosso.Text = "Nessun conto è in negativo";
             }
+
+            grb_numero.Visible = false;
+            grb_nome.Visible = false;
+            grb_conto_rosso.Visible = true;
+            grb_saldo_massimo.Visible = false;
+            grb_media.Visible = false;
+            grb_saldo_crescente.Visible = false;
         }
 
-        private void txt_saldo_crescente_TextChanged(object sender, EventArgs e)
+        private void btn_saldo_massimo_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txt_saldo_crescente.Text))
+            int saldo_max = 0;
+            string conto_max = "";
+            for (int i = 0; i < 7; i++)
             {
-                btn_saldo_crescente.Enabled = false;
+                if (i == 0)
+                {
+                    saldo_max = saldo[i];
+                    conto_max = nome[i] + ", " + numero[i] + ", " + saldo[i];
+                }
+                else if (saldo_max < saldo[i])
+                {
+                    saldo_max = saldo[i];
+                    conto_max = nome[i] + ", " + numero[i] + ", " + saldo[i];
+                }
             }
-            else
+            lbl_saldo_massimo.Text = conto_max;
+            grb_numero.Visible = false;
+            grb_nome.Visible = false;
+            grb_conto_rosso.Visible = false;
+            grb_saldo_massimo.Visible = true;
+            grb_media.Visible = false;
+            grb_saldo_crescente.Visible = false;
+        }
+
+        private void btn_media_Click(object sender, EventArgs e)
+        {
+            
+            float media, somma = 0;
+            for (int i = 0; i < 7; i++)
             {
-                btn_saldo_crescente.Enabled = true;
+                somma += saldo[i];
             }
+
+            media = somma / 7;
+
+            lbl_media.Text = "La media dei saldi è " + Convert.ToString(media);
+
+            grb_numero.Visible = false;
+            grb_nome.Visible = false;
+            grb_conto_rosso.Visible = false;
+            grb_saldo_massimo.Visible = false;
+            grb_media.Visible = true;
+            grb_saldo_crescente.Visible = false;
+        }
+
+        private void btn_saldo_crescente_Click(object sender, EventArgs e)
+        {
+            grb_numero.Visible = false;
+            grb_nome.Visible = false;
+            grb_conto_rosso.Visible = false;
+            grb_saldo_massimo.Visible = false;
+            grb_media.Visible = false;
+            grb_saldo_crescente.Visible = true;
         }
     }
 }

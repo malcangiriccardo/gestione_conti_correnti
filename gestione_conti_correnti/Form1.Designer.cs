@@ -39,16 +39,24 @@
             this.btn_saldo_crescente = new System.Windows.Forms.Button();
             this.txt_numero = new System.Windows.Forms.TextBox();
             this.txt_nome = new System.Windows.Forms.TextBox();
-            this.txt_conto_rosso = new System.Windows.Forms.TextBox();
-            this.txt_saldo_massimo = new System.Windows.Forms.TextBox();
-            this.txt_media = new System.Windows.Forms.TextBox();
-            this.txt_saldo_crescente = new System.Windows.Forms.TextBox();
             this.grb_numero = new System.Windows.Forms.GroupBox();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.groupBox4 = new System.Windows.Forms.GroupBox();
-            this.groupBox5 = new System.Windows.Forms.GroupBox();
-            this.groupBox6 = new System.Windows.Forms.GroupBox();
+            this.lbl_numero = new System.Windows.Forms.Label();
+            this.grb_nome = new System.Windows.Forms.GroupBox();
+            this.lbl_nome = new System.Windows.Forms.Label();
+            this.grb_conto_rosso = new System.Windows.Forms.GroupBox();
+            this.lbl_conto_rosso = new System.Windows.Forms.Label();
+            this.grb_saldo_massimo = new System.Windows.Forms.GroupBox();
+            this.lbl_saldo_massimo = new System.Windows.Forms.Label();
+            this.grb_media = new System.Windows.Forms.GroupBox();
+            this.lbl_media = new System.Windows.Forms.Label();
+            this.grb_saldo_crescente = new System.Windows.Forms.GroupBox();
+            this.lbl_saldo_crescente = new System.Windows.Forms.Label();
+            this.grb_numero.SuspendLayout();
+            this.grb_nome.SuspendLayout();
+            this.grb_conto_rosso.SuspendLayout();
+            this.grb_saldo_massimo.SuspendLayout();
+            this.grb_media.SuspendLayout();
+            this.grb_saldo_crescente.SuspendLayout();
             this.SuspendLayout();
             // 
             // lbx_nome
@@ -78,66 +86,68 @@
             // btn_numero
             // 
             this.btn_numero.Enabled = false;
-            this.btn_numero.Location = new System.Drawing.Point(42, 339);
+            this.btn_numero.Location = new System.Drawing.Point(54, 244);
             this.btn_numero.Name = "btn_numero";
             this.btn_numero.Size = new System.Drawing.Size(75, 64);
             this.btn_numero.TabIndex = 3;
             this.btn_numero.Text = "Trova con numero di conto";
             this.btn_numero.UseVisualStyleBackColor = true;
+            this.btn_numero.Click += new System.EventHandler(this.btn_numero_Click);
             // 
             // btn_nome
             // 
             this.btn_nome.Enabled = false;
-            this.btn_nome.Location = new System.Drawing.Point(157, 339);
+            this.btn_nome.Location = new System.Drawing.Point(169, 244);
             this.btn_nome.Name = "btn_nome";
             this.btn_nome.Size = new System.Drawing.Size(75, 64);
             this.btn_nome.TabIndex = 4;
             this.btn_nome.Text = "Trova con nome del conto";
             this.btn_nome.UseVisualStyleBackColor = true;
+            this.btn_nome.Click += new System.EventHandler(this.btn_nome_Click);
             // 
             // btn_conto_rosso
             // 
-            this.btn_conto_rosso.Enabled = false;
-            this.btn_conto_rosso.Location = new System.Drawing.Point(272, 339);
+            this.btn_conto_rosso.Location = new System.Drawing.Point(284, 244);
             this.btn_conto_rosso.Name = "btn_conto_rosso";
             this.btn_conto_rosso.Size = new System.Drawing.Size(75, 64);
             this.btn_conto_rosso.TabIndex = 5;
             this.btn_conto_rosso.Text = "Trova conti in rosso";
             this.btn_conto_rosso.UseVisualStyleBackColor = true;
+            this.btn_conto_rosso.Click += new System.EventHandler(this.btn_conto_rosso_Click);
             // 
             // btn_saldo_massimo
             // 
-            this.btn_saldo_massimo.Enabled = false;
-            this.btn_saldo_massimo.Location = new System.Drawing.Point(387, 339);
+            this.btn_saldo_massimo.Location = new System.Drawing.Point(399, 244);
             this.btn_saldo_massimo.Name = "btn_saldo_massimo";
             this.btn_saldo_massimo.Size = new System.Drawing.Size(75, 64);
             this.btn_saldo_massimo.TabIndex = 6;
             this.btn_saldo_massimo.Text = "Trova conto con il saldo massimo";
             this.btn_saldo_massimo.UseVisualStyleBackColor = true;
+            this.btn_saldo_massimo.Click += new System.EventHandler(this.btn_saldo_massimo_Click);
             // 
             // btn_media
             // 
-            this.btn_media.Enabled = false;
-            this.btn_media.Location = new System.Drawing.Point(502, 339);
+            this.btn_media.Location = new System.Drawing.Point(514, 244);
             this.btn_media.Name = "btn_media";
             this.btn_media.Size = new System.Drawing.Size(75, 64);
             this.btn_media.TabIndex = 7;
             this.btn_media.Text = "Calcola la media dei saldi";
             this.btn_media.UseVisualStyleBackColor = true;
+            this.btn_media.Click += new System.EventHandler(this.btn_media_Click);
             // 
             // btn_saldo_crescente
             // 
-            this.btn_saldo_crescente.Enabled = false;
-            this.btn_saldo_crescente.Location = new System.Drawing.Point(617, 339);
+            this.btn_saldo_crescente.Location = new System.Drawing.Point(629, 244);
             this.btn_saldo_crescente.Name = "btn_saldo_crescente";
             this.btn_saldo_crescente.Size = new System.Drawing.Size(75, 64);
             this.btn_saldo_crescente.TabIndex = 8;
             this.btn_saldo_crescente.Text = "Visualizza saldi in ordine crescente";
             this.btn_saldo_crescente.UseVisualStyleBackColor = true;
+            this.btn_saldo_crescente.Click += new System.EventHandler(this.btn_saldo_crescente_Click);
             // 
             // txt_numero
             // 
-            this.txt_numero.Location = new System.Drawing.Point(29, 313);
+            this.txt_numero.Location = new System.Drawing.Point(42, 214);
             this.txt_numero.Name = "txt_numero";
             this.txt_numero.Size = new System.Drawing.Size(100, 20);
             this.txt_numero.TabIndex = 9;
@@ -145,113 +155,131 @@
             // 
             // txt_nome
             // 
-            this.txt_nome.Location = new System.Drawing.Point(144, 313);
+            this.txt_nome.Location = new System.Drawing.Point(157, 214);
             this.txt_nome.Name = "txt_nome";
             this.txt_nome.Size = new System.Drawing.Size(100, 20);
             this.txt_nome.TabIndex = 10;
             this.txt_nome.TextChanged += new System.EventHandler(this.txt_nome_TextChanged);
             // 
-            // txt_conto_rosso
-            // 
-            this.txt_conto_rosso.Location = new System.Drawing.Point(259, 313);
-            this.txt_conto_rosso.Name = "txt_conto_rosso";
-            this.txt_conto_rosso.Size = new System.Drawing.Size(100, 20);
-            this.txt_conto_rosso.TabIndex = 11;
-            this.txt_conto_rosso.TextChanged += new System.EventHandler(this.txt_conto_rosso_TextChanged);
-            // 
-            // txt_saldo_massimo
-            // 
-            this.txt_saldo_massimo.Location = new System.Drawing.Point(374, 313);
-            this.txt_saldo_massimo.Name = "txt_saldo_massimo";
-            this.txt_saldo_massimo.Size = new System.Drawing.Size(100, 20);
-            this.txt_saldo_massimo.TabIndex = 12;
-            this.txt_saldo_massimo.TextChanged += new System.EventHandler(this.txt_saldo_massimo_TextChanged);
-            // 
-            // txt_media
-            // 
-            this.txt_media.Location = new System.Drawing.Point(489, 313);
-            this.txt_media.Name = "txt_media";
-            this.txt_media.Size = new System.Drawing.Size(100, 20);
-            this.txt_media.TabIndex = 13;
-            this.txt_media.TextChanged += new System.EventHandler(this.txt_media_TextChanged);
-            // 
-            // txt_saldo_crescente
-            // 
-            this.txt_saldo_crescente.Location = new System.Drawing.Point(604, 313);
-            this.txt_saldo_crescente.Name = "txt_saldo_crescente";
-            this.txt_saldo_crescente.Size = new System.Drawing.Size(100, 20);
-            this.txt_saldo_crescente.TabIndex = 14;
-            this.txt_saldo_crescente.TextChanged += new System.EventHandler(this.txt_saldo_crescente_TextChanged);
-            // 
             // grb_numero
             // 
-            this.grb_numero.Location = new System.Drawing.Point(29, 30);
+            this.grb_numero.Controls.Add(this.lbl_numero);
+            this.grb_numero.Location = new System.Drawing.Point(134, 325);
             this.grb_numero.Name = "grb_numero";
-            this.grb_numero.Size = new System.Drawing.Size(200, 100);
+            this.grb_numero.Size = new System.Drawing.Size(489, 100);
             this.grb_numero.TabIndex = 15;
             this.grb_numero.TabStop = false;
-            this.grb_numero.Text = "groupBox1";
+            this.grb_numero.Visible = false;
             // 
-            // groupBox2
+            // lbl_numero
             // 
-            this.groupBox2.Location = new System.Drawing.Point(285, 30);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(200, 100);
-            this.groupBox2.TabIndex = 16;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "groupBox2";
+            this.lbl_numero.AutoSize = true;
+            this.lbl_numero.Location = new System.Drawing.Point(9, 40);
+            this.lbl_numero.Name = "lbl_numero";
+            this.lbl_numero.Size = new System.Drawing.Size(83, 26);
+            this.lbl_numero.TabIndex = 0;
+            this.lbl_numero.Text = "Groupbox \r\nnumero di conto";
             // 
-            // groupBox3
+            // grb_nome
             // 
-            this.groupBox3.Location = new System.Drawing.Point(542, 30);
-            this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(200, 100);
-            this.groupBox3.TabIndex = 17;
-            this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "groupBox3";
+            this.grb_nome.Controls.Add(this.lbl_nome);
+            this.grb_nome.Location = new System.Drawing.Point(130, 325);
+            this.grb_nome.Name = "grb_nome";
+            this.grb_nome.Size = new System.Drawing.Size(496, 100);
+            this.grb_nome.TabIndex = 16;
+            this.grb_nome.TabStop = false;
+            this.grb_nome.Visible = false;
             // 
-            // groupBox4
+            // lbl_nome
             // 
-            this.groupBox4.Location = new System.Drawing.Point(32, 207);
-            this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(200, 100);
-            this.groupBox4.TabIndex = 18;
-            this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "groupBox4";
+            this.lbl_nome.AutoSize = true;
+            this.lbl_nome.Location = new System.Drawing.Point(13, 40);
+            this.lbl_nome.Name = "lbl_nome";
+            this.lbl_nome.Size = new System.Drawing.Size(80, 26);
+            this.lbl_nome.TabIndex = 0;
+            this.lbl_nome.Text = "groupbox \r\nnome del conto";
             // 
-            // groupBox5
+            // grb_conto_rosso
             // 
-            this.groupBox5.Location = new System.Drawing.Point(285, 211);
-            this.groupBox5.Name = "groupBox5";
-            this.groupBox5.Size = new System.Drawing.Size(200, 100);
-            this.groupBox5.TabIndex = 19;
-            this.groupBox5.TabStop = false;
-            this.groupBox5.Text = "groupBox5";
+            this.grb_conto_rosso.Controls.Add(this.lbl_conto_rosso);
+            this.grb_conto_rosso.Location = new System.Drawing.Point(137, 325);
+            this.grb_conto_rosso.Name = "grb_conto_rosso";
+            this.grb_conto_rosso.Size = new System.Drawing.Size(483, 100);
+            this.grb_conto_rosso.TabIndex = 17;
+            this.grb_conto_rosso.TabStop = false;
+            this.grb_conto_rosso.Visible = false;
             // 
-            // groupBox6
+            // lbl_conto_rosso
             // 
-            this.groupBox6.Location = new System.Drawing.Point(542, 214);
-            this.groupBox6.Name = "groupBox6";
-            this.groupBox6.Size = new System.Drawing.Size(200, 100);
-            this.groupBox6.TabIndex = 20;
-            this.groupBox6.TabStop = false;
-            this.groupBox6.Text = "groupBox6";
+            this.lbl_conto_rosso.AutoSize = true;
+            this.lbl_conto_rosso.Location = new System.Drawing.Point(6, 40);
+            this.lbl_conto_rosso.Name = "lbl_conto_rosso";
+            this.lbl_conto_rosso.Size = new System.Drawing.Size(54, 26);
+            this.lbl_conto_rosso.TabIndex = 0;
+            this.lbl_conto_rosso.Text = "groupbox \r\nconti rossi";
+            // 
+            // grb_saldo_massimo
+            // 
+            this.grb_saldo_massimo.Controls.Add(this.lbl_saldo_massimo);
+            this.grb_saldo_massimo.Location = new System.Drawing.Point(130, 325);
+            this.grb_saldo_massimo.Name = "grb_saldo_massimo";
+            this.grb_saldo_massimo.Size = new System.Drawing.Size(496, 100);
+            this.grb_saldo_massimo.TabIndex = 18;
+            this.grb_saldo_massimo.TabStop = false;
+            this.grb_saldo_massimo.Visible = false;
+            // 
+            // lbl_saldo_massimo
+            // 
+            this.lbl_saldo_massimo.AutoSize = true;
+            this.lbl_saldo_massimo.Location = new System.Drawing.Point(13, 40);
+            this.lbl_saldo_massimo.Name = "lbl_saldo_massimo";
+            this.lbl_saldo_massimo.Size = new System.Drawing.Size(78, 26);
+            this.lbl_saldo_massimo.TabIndex = 0;
+            this.lbl_saldo_massimo.Text = "groupbox\r\n saldo massimo";
+            // 
+            // grb_media
+            // 
+            this.grb_media.Controls.Add(this.lbl_media);
+            this.grb_media.Location = new System.Drawing.Point(132, 325);
+            this.grb_media.Name = "grb_media";
+            this.grb_media.Size = new System.Drawing.Size(492, 100);
+            this.grb_media.TabIndex = 19;
+            this.grb_media.TabStop = false;
+            this.grb_media.Visible = false;
+            // 
+            // lbl_media
+            // 
+            this.lbl_media.AutoSize = true;
+            this.lbl_media.Location = new System.Drawing.Point(11, 40);
+            this.lbl_media.Name = "lbl_media";
+            this.lbl_media.Size = new System.Drawing.Size(61, 26);
+            this.lbl_media.TabIndex = 0;
+            this.lbl_media.Text = "groupbox \r\nmedia conti";
+            // 
+            // grb_saldo_crescente
+            // 
+            this.grb_saldo_crescente.Controls.Add(this.lbl_saldo_crescente);
+            this.grb_saldo_crescente.Location = new System.Drawing.Point(134, 325);
+            this.grb_saldo_crescente.Name = "grb_saldo_crescente";
+            this.grb_saldo_crescente.Size = new System.Drawing.Size(488, 100);
+            this.grb_saldo_crescente.TabIndex = 20;
+            this.grb_saldo_crescente.TabStop = false;
+            this.grb_saldo_crescente.Visible = false;
+            // 
+            // lbl_saldo_crescente
+            // 
+            this.lbl_saldo_crescente.AutoSize = true;
+            this.lbl_saldo_crescente.Location = new System.Drawing.Point(9, 40);
+            this.lbl_saldo_crescente.Name = "lbl_saldo_crescente";
+            this.lbl_saldo_crescente.Size = new System.Drawing.Size(68, 26);
+            this.lbl_saldo_crescente.TabIndex = 0;
+            this.lbl_saldo_crescente.Text = "groupbox \r\nsaldi cresenti";
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.groupBox6);
-            this.Controls.Add(this.groupBox5);
-            this.Controls.Add(this.groupBox4);
-            this.Controls.Add(this.groupBox3);
-            this.Controls.Add(this.groupBox2);
-            this.Controls.Add(this.grb_numero);
-            this.Controls.Add(this.txt_saldo_crescente);
-            this.Controls.Add(this.txt_media);
-            this.Controls.Add(this.txt_saldo_massimo);
-            this.Controls.Add(this.txt_conto_rosso);
             this.Controls.Add(this.txt_nome);
             this.Controls.Add(this.txt_numero);
             this.Controls.Add(this.btn_saldo_crescente);
@@ -263,8 +291,26 @@
             this.Controls.Add(this.lbx_saldo);
             this.Controls.Add(this.lbx_numero);
             this.Controls.Add(this.lbx_nome);
+            this.Controls.Add(this.grb_nome);
+            this.Controls.Add(this.grb_conto_rosso);
+            this.Controls.Add(this.grb_numero);
+            this.Controls.Add(this.grb_saldo_crescente);
+            this.Controls.Add(this.grb_media);
+            this.Controls.Add(this.grb_saldo_massimo);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.grb_numero.ResumeLayout(false);
+            this.grb_numero.PerformLayout();
+            this.grb_nome.ResumeLayout(false);
+            this.grb_nome.PerformLayout();
+            this.grb_conto_rosso.ResumeLayout(false);
+            this.grb_conto_rosso.PerformLayout();
+            this.grb_saldo_massimo.ResumeLayout(false);
+            this.grb_saldo_massimo.PerformLayout();
+            this.grb_media.ResumeLayout(false);
+            this.grb_media.PerformLayout();
+            this.grb_saldo_crescente.ResumeLayout(false);
+            this.grb_saldo_crescente.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -283,16 +329,18 @@
         private System.Windows.Forms.Button btn_saldo_crescente;
         private System.Windows.Forms.TextBox txt_numero;
         private System.Windows.Forms.TextBox txt_nome;
-        private System.Windows.Forms.TextBox txt_conto_rosso;
-        private System.Windows.Forms.TextBox txt_saldo_massimo;
-        private System.Windows.Forms.TextBox txt_media;
-        private System.Windows.Forms.TextBox txt_saldo_crescente;
         private System.Windows.Forms.GroupBox grb_numero;
-        private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.GroupBox groupBox3;
-        private System.Windows.Forms.GroupBox groupBox4;
-        private System.Windows.Forms.GroupBox groupBox5;
-        private System.Windows.Forms.GroupBox groupBox6;
+        private System.Windows.Forms.GroupBox grb_nome;
+        private System.Windows.Forms.GroupBox grb_conto_rosso;
+        private System.Windows.Forms.GroupBox grb_saldo_massimo;
+        private System.Windows.Forms.GroupBox grb_media;
+        private System.Windows.Forms.GroupBox grb_saldo_crescente;
+        private System.Windows.Forms.Label lbl_numero;
+        private System.Windows.Forms.Label lbl_nome;
+        private System.Windows.Forms.Label lbl_conto_rosso;
+        private System.Windows.Forms.Label lbl_saldo_massimo;
+        private System.Windows.Forms.Label lbl_media;
+        private System.Windows.Forms.Label lbl_saldo_crescente;
     }
 }
 
