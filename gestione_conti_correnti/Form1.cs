@@ -11,21 +11,40 @@ using System.Windows.Forms;
 
 namespace gestione_conti_correnti
 {
+    public struct nome_cognome
+    {
+        public string nome;
+        public string cognome;
+    }
     public partial class Form1 : Form
     {
 
-        string[] nome = new string[7] { "Rossi Mario", "Bianchi Luigi", "Belli Giulia", "Dotti Fabio", "Merli Gianna", "Zeri Giulio", "Botti Maria" };
+
+        nome_cognome[] nomi = new nome_cognome[]
+        {
+            new nome_cognome {nome = "Mario", cognome = "Rossi"},
+            new nome_cognome {nome = "Luca", cognome = "Bianchi"},
+            new nome_cognome {nome = "Anna", cognome = "Verdi"},
+            new nome_cognome {nome = "Sara", cognome = "Neri"},
+            new nome_cognome {nome = "Marco", cognome = "Gialli"},
+            new nome_cognome {nome = "Elena", cognome = "Blu"},
+            new nome_cognome {nome = "Paolo", cognome = "Viola"}
+        };
+
         string[] numero = new string[7] { "11264", "99780", "00342", "03419","34562", "09887", "02341" };
         int[] saldo = new int[7] { 11534, -2345, 3451, 127, 45673, -13, 3452 };
+        
+        
 
         string nome_conto, numero_conto;
         int saldo_conto, conto = -1;
 
         public Form1()
         {
+
             InitializeComponent();
 
-            lbx_nome.Items.AddRange(nome);
+            foreach (nome_cognome)
             
             lbx_numero.Items.AddRange(numero);
        
@@ -72,7 +91,7 @@ namespace gestione_conti_correnti
             }
             if (conto != -1)
             {
-                lbl_numero.Text = nome[conto] + ", " + saldo[conto];
+                lbl_numero.Text = nomi[conto] + ", " + saldo[conto];
             }
             else
             {
@@ -93,7 +112,7 @@ namespace gestione_conti_correnti
             nome_conto = txt_nome.Text;
             for (int i = 0; i < 7; i++)
             {
-                if (nome_conto == nome[i])
+                if (nome_conto == Convert.ToString(nomi[i]))
                 {
                     conto = i;
                 }
@@ -121,7 +140,7 @@ namespace gestione_conti_correnti
             {
                 if (saldo[i] < 0)
                 {
-                    conti_rossi += nome[i] + ", " + numero[i] + ", " + saldo[i] + "\n";
+                    conti_rossi += nomi[i] + ", " + numero[i] + ", " + saldo[i] + "\n";
                 }
             }
 
@@ -151,12 +170,12 @@ namespace gestione_conti_correnti
                 if (i == 0)
                 {
                     saldo_max = saldo[i];
-                    conto_max = nome[i] + ", " + numero[i] + ", " + saldo[i];
+                    conto_max = nomi[i] + ", " + numero[i] + ", " + saldo[i];
                 }
                 else if (saldo_max < saldo[i])
                 {
                     saldo_max = saldo[i];
-                    conto_max = nome[i] + ", " + numero[i] + ", " + saldo[i];
+                    conto_max = nomi[i] + ", " + numero[i] + ", " + saldo[i];
                 }
             }
             lbl_saldo_massimo.Text = conto_max;
@@ -191,6 +210,7 @@ namespace gestione_conti_correnti
 
         private void btn_saldo_crescente_Click(object sender, EventArgs e)
         {
+            
             grb_numero.Visible = false;
             grb_nome.Visible = false;
             grb_conto_rosso.Visible = false;
