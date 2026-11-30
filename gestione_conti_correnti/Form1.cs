@@ -23,12 +23,12 @@ namespace gestione_conti_correnti
         nome_cognome[] nomi = new nome_cognome[]
         {
             new nome_cognome {nome = "Mario", cognome = "Rossi"},
-            new nome_cognome {nome = "Luca", cognome = "Bianchi"},
-            new nome_cognome {nome = "Anna", cognome = "Verdi"},
-            new nome_cognome {nome = "Sara", cognome = "Neri"},
-            new nome_cognome {nome = "Marco", cognome = "Gialli"},
-            new nome_cognome {nome = "Elena", cognome = "Blu"},
-            new nome_cognome {nome = "Paolo", cognome = "Viola"}
+            new nome_cognome {nome = "Luigi", cognome = "Bianchi"},
+            new nome_cognome {nome = "Giulia", cognome = "Belli"},
+            new nome_cognome {nome = "Fabio", cognome = "Dotti"},
+            new nome_cognome {nome = "Gianna", cognome = "Merli"},
+            new nome_cognome {nome = "Giulio", cognome = "Zeri"},
+            new nome_cognome {nome = "Maria", cognome = "Botti"}
         };
 
         string[] numero = new string[7] { "11264", "99780", "00342", "03419","34562", "09887", "02341" };
@@ -44,7 +44,10 @@ namespace gestione_conti_correnti
 
             InitializeComponent();
 
-            foreach (nome_cognome)
+            for (int i = 0; i < 7; i++)
+            {
+                lbx_nome.Items.Add(nomi[i].nome + " " + nomi[i].cognome);
+            }
             
             lbx_numero.Items.AddRange(numero);
        
@@ -91,7 +94,7 @@ namespace gestione_conti_correnti
             }
             if (conto != -1)
             {
-                lbl_numero.Text = nomi[conto] + ", " + saldo[conto];
+                lbl_numero.Text = nomi[conto].nome + " " + nomi[conto].cognome + ", " + saldo[conto];
             }
             else
             {
@@ -210,6 +213,12 @@ namespace gestione_conti_correnti
 
         private void btn_saldo_crescente_Click(object sender, EventArgs e)
         {
+            int[] usati = new int[7], ordine_crescente = new int[7];
+
+            for (int i = 0; i < 7; i++)
+            {
+
+            }
             
             grb_numero.Visible = false;
             grb_nome.Visible = false;
