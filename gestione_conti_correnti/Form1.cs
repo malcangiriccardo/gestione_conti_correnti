@@ -33,6 +33,7 @@ namespace gestione_conti_correnti
 
         string[] numero = new string[7] { "11264", "99780", "00342", "03419","34562", "09887", "02341" };
         int[] saldo = new int[7] { 11534, -2345, 3451, 127, 45673, -13, 3452 };
+       
         
         
 
@@ -115,7 +116,7 @@ namespace gestione_conti_correnti
             nome_conto = txt_nome.Text;
             for (int i = 0; i < 7; i++)
             {
-                if (nome_conto == Convert.ToString(nomi[i]))
+                if (nome_conto ==  Convert.ToString(nomi[i].nome) + " " + Convert.ToString(nomi[i].cognome ))
                 {
                     conto = i;
                 }
@@ -143,7 +144,7 @@ namespace gestione_conti_correnti
             {
                 if (saldo[i] < 0)
                 {
-                    conti_rossi += nomi[i] + ", " + numero[i] + ", " + saldo[i] + "\n";
+                    conti_rossi += nomi[i].nome + " " + nomi[i].cognome + ", " + numero[i] + ", " + saldo[i] + "\n";
                 }
             }
 
@@ -173,12 +174,12 @@ namespace gestione_conti_correnti
                 if (i == 0)
                 {
                     saldo_max = saldo[i];
-                    conto_max = nomi[i] + ", " + numero[i] + ", " + saldo[i];
+                    conto_max = nomi[i].nome + " " + nomi[i].cognome + ", " + numero[i] + ", " + saldo[i];
                 }
                 else if (saldo_max < saldo[i])
                 {
                     saldo_max = saldo[i];
-                    conto_max = nomi[i] + ", " + numero[i] + ", " + saldo[i];
+                    conto_max = nomi[i].nome + " " + nomi[i].cognome + ", " + numero[i] + ", " + saldo[i];
                 }
             }
             lbl_saldo_massimo.Text = conto_max;
@@ -213,11 +214,38 @@ namespace gestione_conti_correnti
 
         private void btn_saldo_crescente_Click(object sender, EventArgs e)
         {
-            int[] usati = new int[7], ordine_crescente = new int[7];
+            string ordine_cresciente = "";
+            bool[] usati = new bool[] {false, false , false , false , false , false , false};
+            int min = 0, saldo_min = 0, saldo_max = 0;
 
+            for (int g = 0; g < 7; g++)
+            {
+                if (g == 0)
+                {
+                    saldo_max = saldo[0];
+                }
+                else if (saldo[g] > saldo_max)
+                {
+                    saldo_max = saldo[g];
+                }
+            }
             for (int i = 0; i < 7; i++)
             {
+                for (int j = 0; j < 7; j++)
+                {
+                    
+                    if (saldo[j] < saldo_min && usati[j]==false)
+                    {
+                        min = j;
+                        saldo_min = saldo[j];
+                    }
+                }
 
+                
+                usati[min] = true;
+                ordine_cresciente += nomi[min].cognome + ", " + numero[min] + ", " + saldo[min] + "\n";
+                lbl_saldo_crescente.Text = ordine_cresciente;
+                saldo_min = saldo_max + 1;
             }
             
             grb_numero.Visible = false;
