@@ -11,28 +11,12 @@ using System.Windows.Forms;
 
 namespace gestione_conti_correnti
 {
-    public struct nome_cognome
-    {
-        public string nome;
-        public string cognome;
-    }
-    public partial class Form1 : Form
+    
+    public partial class Form_arp : Form
     {
 
 
-        nome_cognome[] nomi = new nome_cognome[]
-        {
-            new nome_cognome {nome = "Mario", cognome = "Rossi"},
-            new nome_cognome {nome = "Luigi", cognome = "Bianchi"},
-            new nome_cognome {nome = "Giulia", cognome = "Belli"},
-            new nome_cognome {nome = "Fabio", cognome = "Dotti"},
-            new nome_cognome {nome = "Gianna", cognome = "Merli"},
-            new nome_cognome {nome = "Giulio", cognome = "Zeri"},
-            new nome_cognome {nome = "Maria", cognome = "Botti"}
-        };
-
-        string[] numero = new string[7] { "11264", "99780", "00342", "03419","34562", "09887", "02341" };
-        int[] saldo = new int[7] { 11534, -2345, 3451, 127, 45673, -13, 3452 };
+        
        
         
         
@@ -40,19 +24,21 @@ namespace gestione_conti_correnti
         string nome_conto, numero_conto;
         int saldo_conto, conto = -1;
 
-        public Form1()
+        public Form_arp()
         {
+
+            
 
             InitializeComponent();
 
             for (int i = 0; i < 7; i++)
             {
-                lbx_nome.Items.Add(nomi[i].nome + " " + nomi[i].cognome);
+                lbx_nome.Items.Add(Dati_condivisi.nomi[i].nome + " " + Dati_condivisi.nomi[i].cognome);
             }
             
-            lbx_numero.Items.AddRange(numero);
+            lbx_numero.Items.AddRange(Dati_condivisi.numero);
        
-            foreach (int j in saldo)
+            foreach (int j in Dati_condivisi.saldo)
             {
                 lbx_saldo.Items.Add(j);
             }
@@ -88,14 +74,14 @@ namespace gestione_conti_correnti
             numero_conto = txt_numero.Text;
             for (int i = 0; i < 7; i++)
             {
-                if (numero_conto == numero[i])
+                if (numero_conto == Dati_condivisi.numero[i])
                 {
                     conto = i;
                 }
             }
             if (conto != -1)
             {
-                lbl_numero.Text = nomi[conto].nome + " " + nomi[conto].cognome + ", " + saldo[conto];
+                lbl_numero.Text = Dati_condivisi.nomi[conto].nome + " " + Dati_condivisi.nomi[conto].cognome + ", " + Dati_condivisi.saldo[conto];
             }
             else
             {
@@ -116,14 +102,14 @@ namespace gestione_conti_correnti
             nome_conto = txt_nome.Text;
             for (int i = 0; i < 7; i++)
             {
-                if (nome_conto ==  Convert.ToString(nomi[i].nome) + " " + Convert.ToString(nomi[i].cognome ))
+                if (nome_conto ==  Convert.ToString(Dati_condivisi.nomi[i].nome) + " " + Convert.ToString(Dati_condivisi.nomi[i].cognome ))
                 {
                     conto = i;
                 }
             }
             if (conto != -1)
             {
-                lbl_nome.Text = numero[conto] + ", " + saldo[conto];
+                lbl_nome.Text = Dati_condivisi.numero[conto] + ", " + Dati_condivisi.saldo[conto];
             }
             else
             {
@@ -142,9 +128,9 @@ namespace gestione_conti_correnti
             string conti_rossi = "";
             for (int i = 0; i < 7; i++)
             {
-                if (saldo[i] < 0)
+                if (Dati_condivisi.saldo[i] < 0)
                 {
-                    conti_rossi += nomi[i].nome + " " + nomi[i].cognome + ", " + numero[i] + ", " + saldo[i] + "\n";
+                    conti_rossi += Dati_condivisi.nomi[i].nome + " " + Dati_condivisi.nomi[i].cognome + ", " + Dati_condivisi.numero[i] + ", " + Dati_condivisi.saldo[i] + "\n";
                 }
             }
 
@@ -173,13 +159,13 @@ namespace gestione_conti_correnti
             {
                 if (i == 0)
                 {
-                    saldo_max = saldo[i];
-                    conto_max = nomi[i].nome + " " + nomi[i].cognome + ", " + numero[i] + ", " + saldo[i];
+                    saldo_max = Dati_condivisi.saldo[i];
+                    conto_max = Dati_condivisi.nomi[i].nome + " " + Dati_condivisi.nomi[i].cognome + ", " + Dati_condivisi.numero[i] + ", " + Dati_condivisi.saldo[i];
                 }
-                else if (saldo_max < saldo[i])
+                else if (saldo_max < Dati_condivisi.saldo[i])
                 {
-                    saldo_max = saldo[i];
-                    conto_max = nomi[i].nome + " " + nomi[i].cognome + ", " + numero[i] + ", " + saldo[i];
+                    saldo_max = Dati_condivisi.saldo[i];
+                    conto_max = Dati_condivisi.nomi[i].nome + " " + Dati_condivisi.nomi[i].cognome + ", " + Dati_condivisi.numero[i] + ", " + Dati_condivisi.saldo[i];
                 }
             }
             lbl_saldo_massimo.Text = conto_max;
@@ -191,13 +177,20 @@ namespace gestione_conti_correnti
             grb_saldo_crescente.Visible = false;
         }
 
+        private void btn_cambia_Click(object sender, EventArgs e)
+        {
+            Form_cambia f2 = new Form_cambia();
+
+            f2.ShowDialog();  
+        }
+
         private void btn_media_Click(object sender, EventArgs e)
         {
             
             float media, somma = 0;
             for (int i = 0; i < 7; i++)
             {
-                somma += saldo[i];
+                somma += Dati_condivisi.saldo[i];
             }
 
             media = somma / 7;
@@ -222,11 +215,11 @@ namespace gestione_conti_correnti
             {
                 if (g == 0)
                 {
-                    saldo_max = saldo[0];
+                    saldo_max = Dati_condivisi.saldo[0];
                 }
-                else if (saldo[g] > saldo_max)
+                else if (Dati_condivisi.saldo[g] > saldo_max)
                 {
-                    saldo_max = saldo[g];
+                    saldo_max = Dati_condivisi.saldo[g];
                 }
             }
             for (int i = 0; i < 7; i++)
@@ -234,16 +227,16 @@ namespace gestione_conti_correnti
                 for (int j = 0; j < 7; j++)
                 {
                     
-                    if (saldo[j] < saldo_min && usati[j]==false)
+                    if (Dati_condivisi.saldo[j] < saldo_min && usati[j]==false)
                     {
                         min = j;
-                        saldo_min = saldo[j];
+                        saldo_min = Dati_condivisi.saldo[j];
                     }
                 }
 
                 
                 usati[min] = true;
-                ordine_cresciente += nomi[min].cognome + ", " + numero[min] + ", " + saldo[min] + "\n";
+                ordine_cresciente += Dati_condivisi.nomi[min].cognome + ", " + Dati_condivisi.numero[min] + ", " + Dati_condivisi.saldo[min] + "\n";
                 lbl_saldo_crescente.Text = ordine_cresciente;
                 saldo_min = saldo_max + 1;
             }
