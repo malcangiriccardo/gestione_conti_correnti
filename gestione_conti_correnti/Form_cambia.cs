@@ -17,11 +17,56 @@ namespace gestione_conti_correnti
             InitializeComponent();
         }
 
-        bool cambia, nome, numero, saldo;
+        int conto = -1;
+        bool nome, cognome, numero, saldo;
+
+        private void btn_conferma_Click(object sender, EventArgs e)
+        {
+            if (nome && cognome && numero && saldo)
+            {
+                
+            }
+        }
+
+        private void txt_nome_TextChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(txt_nome.Text))
+            {
+                nome = false;
+            }
+            else
+            {
+                nome = true;
+            }
+        }
+
+        private void txt_numero_conto_TextChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(txt_numero_conto.Text))
+            {
+                numero = false;
+            }
+            else
+            {
+                numero = true;
+            }
+        }
+
+        private void txt_saldo_TextChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(txt_saldo.Text))
+            {
+                saldo = false;
+            }
+            else
+            {
+                saldo = true;
+            }
+        }
 
         private void btn_nome_Click(object sender, EventArgs e)
         {
-            int conto = -1;
+            
             string nome_conto = txt_nome_conto.Text;
             for (int i = 0; i < 7; i++)
             {
@@ -32,11 +77,24 @@ namespace gestione_conti_correnti
             }
             if (conto != -1)
             {
-                lbl_nome.Text = Dati_condivisi.numero[conto] + ", " + Dati_condivisi.saldo[conto];
+                btn_conferma.Enabled = true;
             }
             else
             {
-                lbl_nome.Text = "Nessun conto corrisponde a questo nome";
+                btn_conferma.Enabled = false;
+                MessageBox.Show("Nessun conto corrisponde al nome inserito", "Conto inesistente", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void txt_cognome_TextChanged(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(txt_nome_conto.Text))
+            {
+                cognome = false;
+            }
+            else
+            {
+                cognome= true;
             }
         }
 
@@ -54,7 +112,7 @@ namespace gestione_conti_correnti
 
         private void btn_indietro_Click(object sender, EventArgs e)
         {
-            DialogResult risposta = MessageBox.Show("Sei sicuro di voler tornare al menu principale?", "Indietro", MessageBoxButtons.OKCancel,  MessageBoxIcon.Question);
+            DialogResult risposta = MessageBox.Show("Sei sicuro di voler tornare al menu principale?\nLe modifiche effettuate senza aver premuto conferma non saranno salvate", "Indietro", MessageBoxButtons.OKCancel,  MessageBoxIcon.Question);
 
             if (risposta == DialogResult.OK)
             {
