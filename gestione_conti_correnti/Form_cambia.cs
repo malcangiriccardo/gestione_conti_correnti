@@ -18,13 +18,44 @@ namespace gestione_conti_correnti
         }
 
         int conto = -1;
-        bool nome, cognome, numero, saldo;
+        bool nome, cognome, numero, saldo, numero_cifra = true, saldo_cifra = true;
 
         private void btn_conferma_Click(object sender, EventArgs e)
         {
-            if (nome && cognome && numero && saldo)
+            if (!string.IsNullOrEmpty(txt_numero_conto.Text))
+            {
+                for (int i = 0; i < txt_numero_conto.Text.Length; i++)
+                {
+                    if (!char.IsDigit(txt_numero_conto.Text[i]) || txt_numero_conto.TextLength != 5)
+                    {
+                        numero_cifra = false;
+                    }
+                }
+            }
+
+            if (!string.IsNullOrEmpty(txt_saldo.Text))
+            {
+                for (int i = 0; i < txt_saldo.Text.Length; i++)
+                {
+                    if (!char.IsDigit(txt_saldo.Text[i]))
+                    {
+                        saldo_cifra = false;
+                    }
+                }
+            }
+
+
+            if (nome && cognome && numero && saldo && conto != -1 && numero_cifra && saldo_cifra)
             {
                 
+                Dati_condivisi.nomi[conto].nome = txt_nome.Text;
+                Dati_condivisi.nomi[conto].cognome = txt_cognome.Text;
+                Dati_condivisi.numero[conto] = txt_numero_conto.Text;
+                Dati_condivisi.saldo[conto] = Convert.ToInt32(txt_saldo.Text);
+            }
+            else
+            {
+                MessageBox.Show("Qualquadra non cosa","Errore",MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

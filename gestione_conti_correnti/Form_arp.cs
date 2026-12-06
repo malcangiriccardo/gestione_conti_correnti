@@ -184,6 +184,27 @@ namespace gestione_conti_correnti
             f2.ShowDialog();  
         }
 
+        private void btn_aggiorna_Click(object sender, EventArgs e)
+        {
+            lbx_nome.Items.Clear();
+
+            for (int i = 0; i < 7; i++)
+            {
+                lbx_nome.Items.Add(Dati_condivisi.nomi[i].nome + " " + Dati_condivisi.nomi[i].cognome);
+            }
+
+            lbx_numero.Items.Clear();
+
+            lbx_numero.Items.AddRange(Dati_condivisi.numero);
+
+            lbx_saldo.Items.Clear();
+
+            foreach (int j in Dati_condivisi.saldo)
+            {
+                lbx_saldo.Items.Add(j);
+            }
+        }
+
         private void btn_media_Click(object sender, EventArgs e)
         {
             

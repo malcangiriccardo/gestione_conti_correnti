@@ -53,6 +53,7 @@
             this.lbl_saldo_crescente = new System.Windows.Forms.Label();
             this.btn_cambia = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.btn_aggiorna = new System.Windows.Forms.Button();
             this.grb_numero.SuspendLayout();
             this.grb_nome.SuspendLayout();
             this.grb_conto_rosso.SuspendLayout();
@@ -296,11 +297,22 @@
             this.label1.TabIndex = 22;
             this.label1.Text = "Cambia informazioni conto";
             // 
+            // btn_aggiorna
+            // 
+            this.btn_aggiorna.Location = new System.Drawing.Point(359, 183);
+            this.btn_aggiorna.Name = "btn_aggiorna";
+            this.btn_aggiorna.Size = new System.Drawing.Size(75, 34);
+            this.btn_aggiorna.TabIndex = 23;
+            this.btn_aggiorna.Text = "Aggiorna listbox";
+            this.btn_aggiorna.UseVisualStyleBackColor = true;
+            this.btn_aggiorna.Click += new System.EventHandler(this.btn_aggiorna_Click);
+            // 
             // Form_arp
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btn_aggiorna);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.btn_cambia);
             this.Controls.Add(this.txt_nome);
@@ -366,6 +378,7 @@
         private System.Windows.Forms.Label lbl_saldo_crescente;
         private System.Windows.Forms.Button btn_cambia;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button btn_aggiorna;
     }
 }
 
